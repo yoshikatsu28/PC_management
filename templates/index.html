@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>PC管理システム</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 40px;
+            background: #f5f6f8;
+            color: #333;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .summary {
+            margin: 20px 0;
+            padding: 18px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #e9edf2;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .register-button {
+            background: #2878c8;
+            margin-bottom: 15px;
+        }
+
+        .edit-button {
+            background: #39936b;
+        }
+
+        .delete-button {
+            background: #c94b4b;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        form {
+            margin: 0;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .search-form input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .search-button {
+            background: #555;
+        }
+
+        .clear-button {
+            color: #333;
+            background: #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PC管理システム</h1>
+
+    <div class="summary">
+        登録PC台数：<strong>{{ total }} 台</strong>
+    </div>
+
+    <a href="{{ url_for('register') }}" class="button register-button">
+        ＋ 新規PC登録
+    </a>
+
+    <form action="{{ url_for('index') }}" method="GET" class="search-form">
+        <input type="search" name="q" value="{{ keyword }}"
+               placeholder="PC名・メーカー・型番で検索">
+        <button type="submit" class="button search-button">検索</button>
+        {% if keyword %}
+        <a href="{{ url_for('index') }}" class="button clear-button">検索解除</a>
+        {% endif %}
+    </form>
+
+    <a href="{{ url_for('export_csv', q=keyword) }}" class="button register-button">
+        CSV出力
+    </a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>PC名</th>
+                <th>メーカー</th>
+                <th>型番</th>
+                <th>使用者</th>
+                <th>状態</th>
+                <th>設置場所</th>
+                <th>IPアドレス</th>
+                <th>購入日</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for pc in pcs %}
+            <tr>
+                <td>{{ pc.name }}</td>
+                <td>{{ pc.manufacturer }}</td>
+                <td>{{ pc.model }}</td>
+                <td>{{ pc.user }}</td>
+                <td>{{ pc.status }}</td>
+                <td>{{ pc.location or '' }}</td>
+                <td>{{ pc.ip_address or '' }}</td>
+                <td>{{ pc.purchase_date or '' }}</td>
+                <td>
+                    <div class="actions">
+                        <a href="{{ url_for('edit', pc_id=pc.id) }}"
+                           class="button edit-button">
+                            編集
+                        </a>
+
+                        <form action="{{ url_for('delete', pc_id=pc.id) }}"
+                              method="POST"
+                              onsubmit="return confirm('このPCを削除してもよろしいですか？');">
+
+                            <button type="submit" class="button delete-button">
+                                削除
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9">{% if keyword %}該当するPCはありません{% else %}登録されているPCはありません。{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

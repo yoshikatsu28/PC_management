@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新規PC登録</title>
+
+    <style>
+        body {
+            font-family: "Meiryo", sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .form-area {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: #243447;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button, .back-button {
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .back-button {
+            background-color: #e5e7eb;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>新規PC登録</h1>
+
+        <div class="form-area">
+
+            <form action="{{ url_for('register') }}" method="POST">
+
+                <div class="form-group">
+                    <label for="name">PC名</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="例：営業部PC-004" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="manufacturer">メーカー</label>
+                    <input type="text" id="manufacturer"
+                           name="manufacturer"
+                           placeholder="例：Dell" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="model">型番</label>
+                    <input type="text" id="model" name="model"
+                           placeholder="例：Latitude 5550" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="user">使用者</label>
+                    <input type="text" id="user" name="user"
+                           placeholder="例：鈴木 一郎">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">設置場所</label>
+                    <input type="text" id="location" name="location"
+                           placeholder="例：東京本社 3階">
+                </div>
+
+                <div class="form-group">
+                    <label for="ip_address">IPアドレス</label>
+                    <input type="text" id="ip_address" name="ip_address"
+                           placeholder="例：192.168.1.10">
+                </div>
+
+                <div class="form-group">
+                    <label for="purchase_date">購入日</label>
+                    <input type="date" id="purchase_date" name="purchase_date">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">状態</label>
+                    <select id="status" name="status">
+                        <option value="使用中">使用中</option>
+                        <option value="保管中">保管中</option>
+                    </select>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit">登録する</button>
+                    <a href="{{ url_for('index') }}"
+                       class="back-button">戻る</a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</body>
+</html>

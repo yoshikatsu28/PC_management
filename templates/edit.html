@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>PC情報の編集</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 40px;
+            background: #f5f6f8;
+            color: #333;
+        }
+
+        .container {
+            max-width: 500px;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+        }
+
+        button, .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            background: #2878c8;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .back {
+            background: #777;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>PC情報の編集</h1>
+
+        <form method="POST">
+            <label>PC名</label>
+            <input type="text" name="name"
+                   value="{{ pc.name }}" required>
+
+            <label>メーカー</label>
+            <input type="text" name="manufacturer"
+                   value="{{ pc.manufacturer }}" required>
+
+            <label>型番</label>
+            <input type="text" name="model"
+                   value="{{ pc.model }}" required>
+
+            <label>使用者</label>
+            <input type="text" name="user"
+                   value="{{ pc.user }}">
+
+            <label for="location">設置場所</label>
+            <input type="text" id="location" name="location"
+                   value="{{ pc.location or '' }}">
+
+            <label for="ip_address">IPアドレス</label>
+            <input type="text" id="ip_address" name="ip_address"
+                   value="{{ pc.ip_address or '' }}">
+
+            <label for="purchase_date">購入日</label>
+            <input type="date" id="purchase_date" name="purchase_date"
+                   value="{{ pc.purchase_date or '' }}">
+
+            <label>状態</label>
+            <select name="status" required>
+                <option value="使用中"
+                    {% if pc.status == "使用中" %}selected{% endif %}>
+                    使用中
+                </option>
+
+                <option value="保管中"
+                    {% if pc.status == "保管中" %}selected{% endif %}>
+                    保管中
+                </option>
+            </select>
+
+            <button type="submit">変更を保存</button>
+            <a href="{{ url_for('index') }}" class="back">戻る</a>
+        </form>
+    </div>
+
+</body>
+</html>
