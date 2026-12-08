@@ -179,3 +179,16 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Python仮想環境
+.venv/
+
+# SQLiteデータベース
+*.db
+
+# バックアップファイル
+*.backup*
+*.db-backup*
+
+# Pythonキャッシュ
+__pycache__/
+*.pyc
